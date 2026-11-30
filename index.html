@@ -86,7 +86,7 @@ canvas{display:block;position:fixed;top:0;left:0;width:100%;height:100%;z-index:
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rye&display=swap"><style>@font-face{font-family:'Rye';font-style:normal;font-weight:400;font-display:swap;src:url('./Rye-Regular.woff2') format('woff2')}</style>
 <script async src="https://sad.adsgram.ai/js/ad.min.js"></script>
-<script async src='//libtl.com/sdk.js' data-zone='12367383' data-sdk='show_12367383'></script>
+<script async src='https://libtl.com/sdk.js' data-zone='12367383' data-sdk='show_12367383'></script>
 <style>
 /* === CROC PC FULLSCREEN PATCH === */
 /* На ПК убираем мобильную рамку, на телефоне не трогаем */
@@ -231,6 +231,7 @@ function __crocInitAdsgram(){
 __crocInitAdsgram();
 setTimeout(__crocInitAdsgram,1500);
 setTimeout(__crocInitAdsgram,4000);
+/*MT_PRELOAD*/(function(){var n=0;(function go(){if(typeof window.show_12367383==="function"){try{window.show_12367383({type:"preload"});}catch(e){}return;}if(++n<20)setTimeout(go,1000);})();})();
 
 function showInterstitialAd(){
 if(adInProgress)return;
@@ -245,12 +246,12 @@ var finish=function(ok,src){if(settled)return;settled=true;clearTimeout(to);adIn
   try{console.log("[ADS] interstitial "+(src||"none")+" "+(ok?"ok":"fail"));}catch(e){}};
 var to=setTimeout(function(){finish(false,"timeout");},12000);
 var tryMT=function(){
-  if(!window.Monetag||typeof window.Monetag.showInterstitial!=="function"){finish(false,"mt_no_sdk");return;}
-  try{
-    var p=window.Monetag.showInterstitial({unitId:window.__MONETAG_INTER_UNIT_ID||"inter"});
-    if(p&&p.then){p.then(function(ok){finish(!!ok,"mt");}).catch(function(){finish(false,"mt_err");});}
-    else{finish(!!p,"mt");}
-  }catch(e){finish(false,"mt_err");}
+if(typeof window.show_12367383!=="function"){finish(false,"mt_no_sdk");return;}
+try{
+var p=window.show_12367383({type:"end",requestVar:"day_inter"});
+if(p&&p.then){p.then(function(){finish(true,"mt");}).catch(function(){finish(false,"mt_err");});}
+else{finish(true,"mt");}
+}catch(e){finish(false,"mt_err");}
 };
 var tryAG=function(){
   if(typeof adsgramInterstitial==="undefined"||!adsgramInterstitial){tryMT();return;}
@@ -271,12 +272,12 @@ var finish=function(ok,src){if(settled)return;settled=true;clearTimeout(to);adIn
   resolve(ok);};
 var to=setTimeout(function(){finish(false,"timeout");},60000);
 var tryMT=function(){
-  if(!window.Monetag||typeof window.Monetag.showRewarded!=="function"){finish(false,"mt_no_sdk");return;}
-  try{
-    var p=window.Monetag.showRewarded({unitId:window.__MONETAG_REWARD_UNIT_ID||"reward"});
-    if(p&&p.then){p.then(function(ok){finish(!!ok,"mt");}).catch(function(){finish(false,"mt_err");});}
-    else{finish(!!p,"mt");}
-  }catch(e){finish(false,"mt_err");}
+if(typeof window.show_12367383!=="function"){finish(false,"mt_no_sdk");return;}
+try{
+var p=window.show_12367383({type:"end",requestVar:"retry"});
+if(p&&p.then){p.then(function(){finish(true,"mt");}).catch(function(){finish(false,"mt_err");});}
+else{finish(true,"mt");}
+}catch(e){finish(false,"mt_err");}
 };
 var tryAG=function(){
   if(typeof adsgramReward==="undefined"||!adsgramReward){tryMT();return;}
